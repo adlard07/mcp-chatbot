@@ -2,13 +2,7 @@
 
 import React from "react";
 
-const sources = [
-    { id: "conv-1", title: "Personal Assistant" },
-    { id: "conv-2", title: "Project: Apollo" },
-    { id: "conv-3", title: "Travel Plans" },
-];
-
-export default function Sidebar() {
+export default function Sidebar({ conversations }) {
     return (
         <aside className="w-72 bg-white border-r border-gray-100 p-4">
             <div className="flex items-center justify-between mb-6">
@@ -18,11 +12,15 @@ export default function Sidebar() {
                 </div>
             </div>
 
-            <div className="space-y-2">
-                {sources.map((s) => (
-                    <div key={s.id} className="p-3 rounded-lg hover:bg-zinc-50 cursor-pointer">
-                        <div className="text-sm font-medium">{s.title}</div>
-                        <div className="text-xs text-zinc-500">Last message • 2h</div>
+            <div className="space-y-3">
+                {conversations.map((conversation) => (
+                    <div key={conversation.id} className="rounded-3xl border border-zinc-200 bg-zinc-50 p-4 shadow-sm hover:border-indigo-200 cursor-pointer transition">
+                        <div className="text-sm font-semibold text-zinc-900">{conversation.title}</div>
+                        <div className="mt-2 text-xs text-zinc-500">{conversation.preview}</div>
+                        <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">
+                            <span>{conversation.updated}</span>
+                            <span className="rounded-full bg-white px-2 py-0.5 text-zinc-600 border border-zinc-200">{conversation.status}</span>
+                        </div>
                     </div>
                 ))}
             </div>

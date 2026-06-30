@@ -10,7 +10,7 @@ const sources = [
     { id: "mcp", name: "MCP Tools", connected: true },
 ];
 
-export default function ContextPanel() {
+export default function ContextPanel({ onAction }) {
     return (
         <aside className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm sticky top-6">
             <div className="text-sm font-semibold">Connected Sources</div>
@@ -27,10 +27,19 @@ export default function ContextPanel() {
 
             <div className="mt-4 pt-3 border-t border-gray-100">
                 <div className="text-xs text-zinc-500">Quick Actions</div>
-                <div className="mt-2 grid gap-2">
-                    <button className="text-sm px-3 py-2 bg-zinc-50 rounded-md border border-gray-100 text-left">Search Calendar</button>
-                    <button className="text-sm px-3 py-2 bg-zinc-50 rounded-md border border-gray-100 text-left">Read Gmail</button>
-                    <button className="text-sm px-3 py-2 bg-zinc-50 rounded-md border border-gray-100 text-left">Open Drive Context</button>
+                <div className="mt-3 space-y-3">
+                    <button onClick={() => onAction?.("Review Weekly Agenda")} className="w-full text-left px-3 py-3 bg-zinc-50 rounded-xl border border-gray-100 hover:bg-zinc-100">
+                        <div className="font-medium text-sm">Review Weekly Agenda</div>
+                        <div className="text-xs text-zinc-500">See the most important calendar items and blockers.</div>
+                    </button>
+                    <button onClick={() => onAction?.("Summarize Gmail Threads")} className="w-full text-left px-3 py-3 bg-zinc-50 rounded-xl border border-gray-100 hover:bg-zinc-100">
+                        <div className="font-medium text-sm">Summarize Gmail Threads</div>
+                        <div className="text-xs text-zinc-500">Extract key decisions from recent conversations.</div>
+                    </button>
+                    <button onClick={() => onAction?.("Launch MCP Insight Pack")} className="w-full text-left px-3 py-3 bg-zinc-50 rounded-xl border border-gray-100 hover:bg-zinc-100">
+                        <div className="font-medium text-sm">Launch MCP Insight Pack</div>
+                        <div className="text-xs text-zinc-500">Generate context-aware recommendations across tools.</div>
+                    </button>
                 </div>
             </div>
         </aside>

@@ -10,7 +10,7 @@ function SourceChip({ s }) {
     );
 }
 
-export default function MessageBubble({ message }) {
+export default function MessageBubble({ message, onActionClick }) {
     const isUser = message.role === "user";
 
     return (
@@ -43,9 +43,9 @@ export default function MessageBubble({ message }) {
                 )}
 
                 {message.actions && (
-                    <div className="mt-3 flex gap-2">
+                    <div className="mt-3 flex flex-wrap gap-2">
                         {message.actions.map((a) => (
-                            <button key={a.id} className="text-sm px-3 py-1 bg-zinc-50 rounded-md border border-gray-100">
+                            <button key={a.id} onClick={() => onActionClick?.(a.label)} className="text-sm px-3 py-1 bg-zinc-50 rounded-md border border-gray-100 hover:bg-zinc-100">
                                 {a.label}
                             </button>
                         ))}
